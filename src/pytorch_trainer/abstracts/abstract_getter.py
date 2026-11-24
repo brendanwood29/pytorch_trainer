@@ -20,8 +20,8 @@ class AbstractGetter(ABC, Generic[TCallable, TReturn]):
             return self.get_from_registry(name, **kwargs)
         except KeyError:
             msg = (
-                "{name} is not implmented for {self.__class__.__name__}."
-                "Only {self.config} are valid inputs."
+                f"{name} is not implmented for {self.__class__.__name__}."
+                f"Only {self.config} are valid inputs."
             )
             raise NotImplementedError(msg)
 

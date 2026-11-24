@@ -241,7 +241,7 @@ class Trainer(ABC):
             disable_pbar = False if self.cfg.batch_pbar else True
         else:
             disable_pbar = True
-        with tqdm(train_loader, disable=disable_pbar) as pbar:
+        with tqdm(train_loader, disable=disable_pbar, leave=False) as pbar:
             for x in pbar:
                 x = [item.to(self.device) for item in x]
                 pbar.set_description("Training Loop: ")
@@ -263,7 +263,7 @@ class Trainer(ABC):
             disable_pbar = False if self.cfg.batch_pbar else True
         else:
             disable_pbar = True
-        with tqdm(val_loader, disable=disable_pbar) as pbar:
+        with tqdm(val_loader, disable=disable_pbar, leave=False) as pbar:
             pbar.set_description("Validation Loop: ")
             for x in pbar:
                 x = [item.to(self.device) for item in x]
@@ -377,7 +377,7 @@ class Trainer(ABC):
 
         print(
             (
-                "\nModel finished training with best validation"
+                "\nModel finished training with best validation "
                 f"{self.cfg.loss.name}: {self.best_val_loss:.4f}"
             )
         )

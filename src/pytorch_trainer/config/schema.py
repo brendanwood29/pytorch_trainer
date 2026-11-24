@@ -1,12 +1,14 @@
 from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional
+
 from omegaconf import MISSING
-from typing import Dict, Any, List, Optional
 
 
 @dataclass
 class EarlyStoppingConfig:
     patience: int = MISSING
     threshold: float = MISSING
+
 
 @dataclass
 class ModelInitConfig:
@@ -25,7 +27,7 @@ class ModelConfig:
     freeze_modules: Optional[List[str]] = field(default_factory=list)
     unfreeze_modules: Optional[List[str]] = field(default_factory=list)
     kwargs: Optional[Dict[str, Any]] = field(default_factory=dict)
-    
+
 
 @dataclass
 class GradClipConfig:
@@ -37,10 +39,10 @@ class LossConfig:
     name: str = MISSING
     kwargs: Optional[Dict[str, Any]] = field(default_factory=dict)
 
-    
+
 @dataclass
 class OptimConfig:
-    name: str = MISSING 
+    name: str = MISSING
     lr: float = MISSING
     kwargs: Optional[Dict[str, Any]] = field(default_factory=dict)
 
@@ -59,9 +61,9 @@ class Config:
     optim: OptimConfig = MISSING
     loss: LossConfig = MISSING
     model: ModelConfig = MISSING
-    device: str = 'cuda'
+    device: str = "cuda"
     batch_pbar: bool = MISSING
     scheduler: Optional[SchedulerConfig] = None
     grad_clip: Optional[GradClipConfig] = None
     early_stopping: Optional[EarlyStoppingConfig] = None
-    
+
